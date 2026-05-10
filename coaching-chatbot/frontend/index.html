@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bright Future Coaching – AI Assistant</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- Marked.js for markdown rendering in chat -->
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <!-- Font Awesome icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════
+       SIDEBAR
+  ═══════════════════════════════════════ -->
+  <aside class="sidebar" id="sidebar">
+    <!-- Sidebar Header -->
+    <div class="sidebar-header">
+      <div class="institute-logo">
+        <div class="logo-icon">🎓</div>
+        <div class="logo-text">
+          <h2>Bright Future</h2>
+          <span>Coaching Institute</span>
+        </div>
+      </div>
+      <button class="sidebar-close" id="sidebarClose" aria-label="Close sidebar">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+
+    <!-- Courses Section -->
+    <div class="sidebar-section">
+      <h3 class="sidebar-section-title">
+        <i class="fas fa-book-open"></i> Our Courses
+      </h3>
+      <ul class="course-list">
+        <li class="course-item">
+          <span class="course-icon">🔬</span>
+          <div>
+            <strong>NEET Preparation</strong>
+            <small>Medical Entrance Exam</small>
+          </div>
+        </li>
+        <li class="course-item">
+          <span class="course-icon">⚙️</span>
+          <div>
+            <strong>JEE Main & Advanced</strong>
+            <small>Engineering Entrance Exam</small>
+          </div>
+        </li>
+        <li class="course-item">
+          <span class="course-icon">📖</span>
+          <div>
+            <strong>Board Exams</strong>
+            <small>Class 11 & 12 (CBSE/State)</small>
+          </div>
+        </li>
+        <li class="course-item">
+          <span class="course-icon">🎯</span>
+          <div>
+            <strong>Foundation</strong>
+            <small>Class 8, 9 & 10</small>
+          </div>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Contact Section -->
+    <div class="sidebar-section">
+      <h3 class="sidebar-section-title">
+        <i class="fas fa-address-card"></i> Contact Us
+      </h3>
+      <div class="contact-info">
+        <div class="contact-item">
+          <i class="fas fa-map-marker-alt"></i>
+          <span>123, Education Hub, Sector 15, New Delhi – 110001</span>
+        </div>
+        <div class="contact-item">
+          <i class="fas fa-phone"></i>
+          <span>+91 98765 43210</span>
+        </div>
+        <div class="contact-item">
+          <i class="fas fa-envelope"></i>
+          <span>info@brightfuture.edu.in</span>
+        </div>
+        <div class="contact-item">
+          <i class="fas fa-clock"></i>
+          <span>Mon–Sat: 9 AM – 7 PM</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Admin Stats Section -->
+    <div class="sidebar-section">
+      <h3 class="sidebar-section-title">
+        <i class="fas fa-chart-bar"></i> Analytics
+      </h3>
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-number" id="totalLeads">–</div>
+          <div class="stat-label">Total Leads</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number" id="totalQueries">–</div>
+          <div class="stat-label">Queries Today</div>
+        </div>
+      </div>
+      <button class="btn-admin" id="viewAdminBtn">
+        <i class="fas fa-eye"></i> View Details
+      </button>
+    </div>
+
+    <!-- Social Links -->
+    <div class="sidebar-footer">
+      <div class="social-links">
+        <a href="#" class="social-link" title="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="#" class="social-link" title="Facebook"><i class="fab fa-facebook"></i></a>
+        <a href="#" class="social-link" title="YouTube"><i class="fab fa-youtube"></i></a>
+        <a href="#" class="social-link" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+      </div>
+      <p class="sidebar-tagline">✨ Shaping Tomorrow's Leaders</p>
+    </div>
+  </aside>
+
+  <!-- Sidebar Overlay (mobile) -->
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <!-- ═══════════════════════════════════════
+       MAIN CHAT AREA
+  ═══════════════════════════════════════ -->
+  <main class="chat-container">
+
+    <!-- Top Navigation Bar -->
+    <header class="chat-header">
+      <div class="header-left">
+        <button class="menu-btn" id="menuBtn" aria-label="Open menu">
+          <i class="fas fa-bars"></i>
+        </button>
+        <div class="header-bot-info">
+          <div class="bot-avatar-small">🎓</div>
+          <div>
+            <h1 class="header-title">Bright Future Assistant</h1>
+            <span class="header-status">
+              <span class="status-dot"></span> Online
+            </span>
+          </div>
+        </div>
+      </div>
+      <div class="header-right">
+        <!-- Logged-in user name -->
+        <div class="header-user" id="headerUserInfo">
+          <div class="header-user-avatar" aria-hidden="true">👤</div>
+          <span class="header-user-name" id="headerUserName">Student</span>
+        </div>
+        <!-- Dark/Light Mode Toggle -->
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+          <i class="fas fa-moon" id="themeIcon"></i>
+        </button>
+        <!-- Lead Form Button -->
+        <button class="btn-callback" id="callbackBtn">
+          <i class="fas fa-phone-alt"></i>
+          <span>Get Callback</span>
+        </button>
+        <!-- Logout Button -->
+        <button class="btn-logout" id="logoutBtn" aria-label="Logout" title="Sign out">
+          <i class="fas fa-sign-out-alt"></i>
+        </button>
+      </div>
+    </header>
+
+    <!-- Chat Messages Area -->
+    <div class="chat-messages" id="chatMessages">
+      <!-- Messages are injected here by JavaScript -->
+    </div>
+
+    <!-- Quick Reply Buttons -->
+    <div class="quick-replies" id="quickReplies">
+      <!-- Injected by JavaScript -->
+    </div>
+
+    <!-- Chat Input Area -->
+    <div class="chat-input-area">
+      <div class="input-wrapper">
+        <textarea
+          id="userInput"
+          class="chat-input"
+          placeholder="Ask me anything about our courses, fees, timings..."
+          rows="1"
+          maxlength="500"
+          aria-label="Type your message"
+        ></textarea>
+        <button class="send-btn" id="sendBtn" aria-label="Send message">
+          <i class="fas fa-paper-plane"></i>
+        </button>
+      </div>
+      <p class="input-hint">Press Enter to send · Shift+Enter for new line</p>
+    </div>
+  </main>
+
+  <!-- ═══════════════════════════════════════
+       LEAD CAPTURE MODAL
+  ═══════════════════════════════════════ -->
+  <div class="modal-overlay" id="leadModal">
+    <div class="modal">
+      <div class="modal-header">
+        <div class="modal-icon">📞</div>
+        <h2>Get a Free Callback</h2>
+        <p>Our counselor will call you within 2 hours!</p>
+        <button class="modal-close" id="modalClose" aria-label="Close modal">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      <form class="lead-form" id="leadForm">
+        <div class="form-group">
+          <label for="leadName">
+            <i class="fas fa-user"></i> Your Name *
+          </label>
+          <input
+            type="text"
+            id="leadName"
+            placeholder="Enter your full name"
+            required
+            maxlength="100"
+          />
+        </div>
+        <div class="form-group">
+          <label for="leadPhone">
+            <i class="fas fa-phone"></i> Phone Number *
+          </label>
+          <input
+            type="tel"
+            id="leadPhone"
+            placeholder="Enter 10-digit mobile number"
+            required
+            maxlength="10"
+            pattern="[0-9]{10}"
+          />
+        </div>
+        <div class="form-group">
+          <label for="leadQuery">
+            <i class="fas fa-comment"></i> Your Query (Optional)
+          </label>
+          <textarea
+            id="leadQuery"
+            placeholder="e.g., Interested in NEET 2-year program..."
+            rows="3"
+            maxlength="300"
+          ></textarea>
+        </div>
+        <div class="form-error" id="formError"></div>
+        <button type="submit" class="btn-submit" id="submitBtn">
+          <i class="fas fa-paper-plane"></i> Submit Request
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════
+       ADMIN PANEL MODAL
+  ═══════════════════════════════════════ -->
+  <div class="modal-overlay" id="adminModal">
+    <div class="modal modal-wide">
+      <div class="modal-header">
+        <div class="modal-icon">📊</div>
+        <h2>Admin Analytics</h2>
+        <p>Recent leads and queries overview</p>
+        <button class="modal-close" id="adminModalClose" aria-label="Close admin modal">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      <div class="admin-content" id="adminContent">
+        <div class="loading-spinner">
+          <i class="fas fa-spinner fa-spin"></i> Loading data...
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
